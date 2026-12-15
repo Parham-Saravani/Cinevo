@@ -17,7 +17,7 @@ function SeasonSection({ seasons }) {
   };
 
   return (
-    <Section>
+    <Section id="seasons">
       <Content value={"Seasons"}>
         <Season
           activeSeason={activeSeason}

@@ -45,7 +45,7 @@ function ContentFilters({
                 </li>
                 <Suspense fallback={<h1>Loading years....</h1>}>
                   <Await resolve={years}>
-                    {(resolvedYears) => {
+                    {(resolvedYears) =>
                       resolvedYears?.map((item, index) => {
                         return (
                           <li
@@ -61,8 +61,8 @@ function ContentFilters({
                             {item}
                           </li>
                         );
-                      });
-                    }}
+                      })
+                    }
                   </Await>
                 </Suspense>
               </DropDown>

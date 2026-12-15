@@ -8,7 +8,7 @@ function Card({ poster, slug, title, type, genres }) {
   return (
     <Link
       to={type === "movie" ? `/movie/${slug}` : `/serie/${slug}`}
-      className={`block relative h-full animate-fadeIn`}
+      className={`block relative group h-full animate-fadeIn`}
     >
       {error ? (
         <div className="flex h-full w-full items-center bg-gray-900 justify-center rounded-xl bg-card">

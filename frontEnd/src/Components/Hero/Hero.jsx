@@ -3,9 +3,9 @@ import Header from "../Header/Header";
 import { FaPlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
 import { LuImageOff } from "react-icons/lu";
-import { href, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
-function Hero({ loading, title, banner, slug, poster, bannerDescription }) {
+function Hero({ loading, title, banner, slug , type , poster, bannerDescription }) {
   const [bannerLoading, setBannerLoading] = useState(true);
   const [posterLoading, setPosterLoading] = useState(true);
   const [posterError, setPosterError] = useState(false);
@@ -63,17 +63,17 @@ function Hero({ loading, title, banner, slug, poster, bannerDescription }) {
             </div>
             <div className="ml-9 w-fit max-sm:ml-0 max-sm:flex max-sm:flex-col max-sm:justify-center max-sm:items-center">
               {loading ? (
-                <div className="bg-gray-900 animate-pulse w-100 h-15 rounded-xl"></div>
+                <div className="bg-gray-900 animate-pulse w-100 max-md:w-80 h-15 max-sm:h-10 rounded-xl"></div>
               ) : (
                 <h1 className="text-white text-6xl max-md:text-5xl max-sm:text-4xl font-bold max-sm:text-center">
                   {title}
                 </h1>
               )}
               {loading ? (
-                <div className="mt-6">
-                  <div className="rounded-md bg-gray-900 animate-pulse h-3.5 w-120"></div>
-                  <div className="rounded-md mt-2 bg-gray-900 animate-pulse h-3.5 w-100"></div>
-                  <div className="rounded-md mt-2 bg-gray-900 animate-pulse h-3.5 w-80"></div>
+                <div className="mt-6 max-sm:hidden">
+                  <div className="rounded-md bg-gray-900 animate-pulse h-3.5 w-120 max-md:w-80"></div>
+                  <div className="rounded-md mt-2 bg-gray-900 animate-pulse h-3.5 w-100 max-md:w-70"></div>
+                  <div className="rounded-md mt-2 bg-gray-900 animate-pulse h-3.5 w-80 max-md:w-60"></div>
                 </div>
               ) : (
                 <p className="mt-6 text-white w-140 max-lg:w-full max-md:w-90 max-sm:hidden max-md:line-clamp-3">
@@ -83,7 +83,13 @@ function Hero({ loading, title, banner, slug, poster, bannerDescription }) {
 
               <div className="mt-5 flex flex-wrap gap-3 max-sm:items-center max-sm:justify-start">
                 <button
-                  onClick={() => navigate(`/player/${slug}`)}
+                  onClick={() => {
+                    if(type === "movie") {
+                      navigate(`/player/${slug}`);
+                    }else{
+                      document.querySelector("#seasons")?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
                   className="flex gap-2 items-center justify-center bg-cta-primary hover:bg-cta-hover text-text-primary font-semibold w-45 max-lg:w-40 max-sm:basis-30 max-sm:text-[10px] text-sm py-3 transition-colors duration-300 cursor-pointer rounded-xl"
                 >
                   <FaPlay className="size-6 max-sm:size-4 fill-current" />

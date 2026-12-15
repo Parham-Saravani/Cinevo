@@ -48,8 +48,6 @@ const takeSimilarContent = async (req, res) => {
     ).limit(5),
   ]);
 
-  similarMovies.forEach((item) => (item.poster = newPoster));
-  similarSeries.forEach((item) => (item.poster = newPoster));
   res.json([...similarMovies, ...similarSeries]);
 };
 const takeTrendContent = async (req, res) => {
@@ -75,8 +73,6 @@ const takeTrendContent = async (req, res) => {
       type: true,
     },
   ).limit(5);
-  totalTrendSeries.forEach((item) => (item.poster = newPoster));
-  totalTrendMovies.forEach((item) => (item.poster = newPoster));
   res.json([...totalTrendMovies, ...totalTrendSeries]);
 };
 const takeNewContent = async (req, res) => {
@@ -102,8 +98,6 @@ const takeNewContent = async (req, res) => {
       type: true,
     },
   ).limit(5);
-  totalPopularSeries.forEach((item) => (item.poster = newPoster));
-  totalPopularMovies.forEach((item) => (item.poster = newPoster));
   res.json([...totalPopularSeries, ...totalPopularMovies]);
 };
 
@@ -130,8 +124,6 @@ const takePopularContent = async (req, res) => {
       type: true,
     },
   ).limit(5);
-  totalPopularSeries.forEach((item) => (item.poster = newPoster));
-  totalPopularMovies.forEach((item) => (item.poster = newPoster));
   res.json([...totalPopularSeries, ...totalPopularMovies]);
 };
 const takeRecommendedContent = async (req, res) => {
@@ -157,8 +149,6 @@ const takeRecommendedContent = async (req, res) => {
       type: true,
     },
   ).limit(5);
-  recommendSeries.forEach((item) => (item.poster = newPoster));
-  recommendMovies.forEach((item) => (item.poster = newPoster));
   res.json([...recommendSeries, ...recommendMovies]);
 };
 
@@ -382,7 +372,6 @@ const filtering = async (req, res) => {
     featured: true,
     trending: true,
   });
-  data.forEach((item) => (item.poster = newPoster));
   return res.json(data);
 };
 const searchOnContent = async (req, res) => {
@@ -427,8 +416,6 @@ const searchOnContent = async (req, res) => {
       trending: true,
     },
   );
-  movies.forEach((item) => (item.poster = newPoster));
-  series.forEach((item) => (item.poster = newPoster));
   res.json([...movies, ...series]);
 };
 const tekeDashboardData = async (req, res) => {

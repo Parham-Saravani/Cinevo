@@ -1,7 +1,6 @@
-
-function Section({ children, needMB = false }) {
+function Section({ children, needMB = false, id }) {
   return (
-    <section className={`mt-5 ${needMB && "mb-15"}`}>
+    <section id={id} className={`mt-5 ${needMB && "mb-15"}`}>
       <div className="container mx-auto">{children}</div>
     </section>
   );

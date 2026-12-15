@@ -95,6 +95,7 @@ function Movie() {
   return (
     <>
       <Hero
+        type={"movie"}
         slug={movie.slug}
         loading={loading}
         title={movie?.title}

@@ -76,7 +76,7 @@ function Movies() {
 
         <section className="mt-7 pb-5 container mx-auto">
           <div
-            className={`grid ${layout === "grid" ? "grid-cols-8 max-2xl:grid-cols-7 max-xl:grid-cols-6 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-3" : "grid-cols-1"} gap-5`}
+            className={`grid ${layout === "grid" ? "grid-cols-8 max-2xl:grid-cols-6  max-xl:grid-cols-5 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-3" : "grid-cols-1"} gap-5`}
           >
             <Suspense
               fallback={Array.from({ length: 8 }).map((_, index) => {
@@ -96,12 +96,7 @@ function Movies() {
                     return layout === "list" ? (
                       <ListCard key={item._id} {...item} />
                     ) : (
-                      <div
-                        key={index}
-                        className="group rounded-xl overflow-hidden max-sm:h-50 max-2xl:h-62 h-70"
-                      >
-                        <Card {...item} />
-                      </div>
+                      <Card key={index} {...item} />
                     );
                   })
                 }
@@ -109,7 +104,6 @@ function Movies() {
             </Suspense>
           </div>
         </section>
-
       </main>
     </>
   );

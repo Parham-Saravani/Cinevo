@@ -90,6 +90,7 @@ function Serie() {
         title={serie?.title}
         poster={serie?.poster}
         banner={serie?.banner}
+        type={"series"}
         bannerDescription={serie?.bannerDescription}
       />
 

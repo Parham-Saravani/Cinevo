@@ -91,12 +91,7 @@ function Series() {
                     return layout === "list" ? (
                       <ListCard key={item._id} {...item} />
                     ) : (
-                      <div
-                        key={index}
-                        className="group rounded-xl overflow-hidden max-sm:h-50 max-2xl:h-62 h-70"
-                      >
-                        <Card {...item} />
-                      </div>
+                      <Card key={index} {...item} />
                     );
                   })
                 }
@@ -107,7 +102,6 @@ function Series() {
 
         {/* <Pagination data={totalData} setData={setSeries} itemPerPage={21} /> */}
       </main>
-
     </>
   );
 }

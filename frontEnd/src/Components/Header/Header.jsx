@@ -109,7 +109,7 @@ function Header() {
           </ul>
         </div>
 
-        <div className="max-md:hidden flex gap-10 items-center">
+        <div className="max-xl:hidden flex gap-10 items-center">
           {!nessSearchBox && (
             <div className="relative w-90">
               <input
