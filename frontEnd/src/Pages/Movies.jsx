@@ -1,43 +1,32 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Header from "../Components/Header/Header";
 import ContentFilters from "../Components/ContentFilters/ContentFilters";
 import Card from "../Components/Card/Card";
-import { baseUrl } from "../Utilities/constants";
 import ListCard from "../Components/Card/ListCard";
 import LoadingCard from "../Components/Loader/LoadingCard";
-import { useSearchParams, useNavigate, useLoaderData } from "react-router";
+import {
+  useSearchParams,
+  useNavigate,
+  useLoaderData,
+  Await,
+} from "react-router";
 import EmptyFiltering from "../Components/Empty/EmptyFiltering";
 import filtering from "../Utilities/Filtering/Filtering";
-import Pagination from "../Components/Common/Pagination";
 
 function Movies() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [movies, setMovies] = useState([]);
-  const [years, setYears] = useState([]);
-  const [genres, setGenres] = useState([]);
   const [error, setError] = useState(false);
   const [layout, setLayout] = useState("grid");
-  const [loading, setLoading] = useState(true);
   const [currentYear, setCurrentYear] = useState("All");
   const [currentGenre, setCurrentGenre] = useState("All");
   const [isClear, setIsClear] = useState(false);
 
   const data = useLoaderData();
-  let totalData = [];
-  if (data) {
-    totalData = data[0];
-  }
+
   useEffect(() => {
     document.title = "Movies | Cinevo";
     setSearchParams({});
-    if (data) {
-      setYears(data[2]);
-      setGenres(data[1]);
-      setLoading(false);
-      return;
-    }
-    setError(true);
   }, []);
   useEffect(() => {
     setCurrentYear("All");
@@ -69,53 +58,59 @@ function Movies() {
     <>
       <header>
         <Header />
-        <main className="mt-10 max-sm:mt-5 text-text-primary">
-          <ContentFilters
-            onClearSmash={setIsClear}
-            currentYear={currentYear}
-            currentGenre={currentGenre}
-            setCurrentYear={setCurrentYear}
-            setCurrentGenre={setCurrentGenre}
-            setSearchParams={setSearchParams}
-            searchParams={searchParams}
-            changeLayout={changeLayout}
-            layout={layout}
-            years={years}
-            genres={genres}
-          />
-
-          <section className="mt-7 pb-5">
-            <div className="container mx-auto">
-              {!loading && movies.length === 0 ? (
-                <EmptyFiltering />
-              ) : (
-                <div
-                  className={`grid ${layout === "grid" ? "grid-cols-8 max-2xl:grid-cols-7 max-xl:grid-cols-6 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-3" : "grid-cols-1"} gap-5 movies-page-movies-container`}
-                >
-                  {loading
-                    ? Array.from({ length: 7 }).map((item, index) => {
-                        return <LoadingCard key={index} />;
-                      })
-                    : movies.map((item, index) => {
-                        return layout === "list" ? (
-                          <ListCard key={item._id} {...item} />
-                        ) : (
-                          <div
-                            key={index}
-                            className="group rounded-xl overflow-hidden max-sm:h-50 max-2xl:h-62 h-70"
-                          >
-                            <Card {...item} />
-                          </div>
-                        );
-                      })}
-                </div>
-              )}
-            </div>
-          </section>
-
-          <Pagination data={totalData} setData={setMovies} itemPerPage={21} />
-        </main>
       </header>
+      <main className="mt-10 max-sm:mt-5 text-text-primary">
+        <ContentFilters
+          onClearSmash={setIsClear}
+          currentYear={currentYear}
+          currentGenre={currentGenre}
+          setCurrentYear={setCurrentYear}
+          setCurrentGenre={setCurrentGenre}
+          setSearchParams={setSearchParams}
+          searchParams={searchParams}
+          changeLayout={changeLayout}
+          layout={layout}
+          years={data.years}
+          genres={data.genres}
+        />
+
+        <section className="mt-7 pb-5 container mx-auto">
+          <div
+            className={`grid ${layout === "grid" ? "grid-cols-8 max-2xl:grid-cols-7 max-xl:grid-cols-6 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-3" : "grid-cols-1"} gap-5`}
+          >
+            <Suspense
+              fallback={Array.from({ length: 8 }).map((_, index) => {
+                return <LoadingCard key={index} />;
+              })}
+            >
+              <Await
+                resolve={data.movies}
+                errorElement={
+                  <h1 className="text-white text-4xl bg-amber-400">
+                    error movies
+                  </h1>
+                }
+              >
+                {(resolvedMovies) =>
+                  resolvedMovies.map((item, index) => {
+                    return layout === "list" ? (
+                      <ListCard key={item._id} {...item} />
+                    ) : (
+                      <div
+                        key={index}
+                        className="group rounded-xl overflow-hidden max-sm:h-50 max-2xl:h-62 h-70"
+                      >
+                        <Card {...item} />
+                      </div>
+                    );
+                  })
+                }
+              </Await>
+            </Suspense>
+          </div>
+        </section>
+
+      </main>
     </>
   );
 }

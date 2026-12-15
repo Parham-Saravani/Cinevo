@@ -3,11 +3,13 @@ import Header from "../Header/Header";
 import { FaPlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
 import { LuImageOff } from "react-icons/lu";
+import { href, useNavigate } from "react-router";
 
-function Hero({ loading, title, banner, poster, bannerDescription }) {
+function Hero({ loading, title, banner, slug, poster, bannerDescription }) {
   const [bannerLoading, setBannerLoading] = useState(true);
   const [posterLoading, setPosterLoading] = useState(true);
   const [posterError, setPosterError] = useState(false);
+  const navigate = useNavigate();
   return (
     <header className="animate-fadeIn">
       <section className="absolute z-10 left-0 right-0">
@@ -80,7 +82,10 @@ function Hero({ loading, title, banner, poster, bannerDescription }) {
               )}
 
               <div className="mt-5 flex flex-wrap gap-3 max-sm:items-center max-sm:justify-start">
-                <button className="flex gap-2 items-center justify-center bg-cta-primary hover:bg-cta-hover text-text-primary font-semibold w-45 max-lg:w-40 max-sm:basis-30 max-sm:text-[10px] text-sm py-3 transition-colors duration-300 cursor-pointer rounded-xl">
+                <button
+                  onClick={() => navigate(`/player/${slug}`)}
+                  className="flex gap-2 items-center justify-center bg-cta-primary hover:bg-cta-hover text-text-primary font-semibold w-45 max-lg:w-40 max-sm:basis-30 max-sm:text-[10px] text-sm py-3 transition-colors duration-300 cursor-pointer rounded-xl"
+                >
                   <FaPlay className="size-6 max-sm:size-4 fill-current" />
                   Play Now
                 </button>

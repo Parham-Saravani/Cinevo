@@ -4,7 +4,6 @@ import ContentCard from "../elements/ContentCard";
 import { removeContent as removeSeries } from "../../../Utilities/removeContent";
 import Toast from "../../Toast/Toast";
 import EmptyAdminSeriesDashboard from "../../Empty/EmptyAdminSeriesDashboard";
-import Pagination from "../../Common/Pagination";
 import { useLoaderData } from "react-router";
 import AddModal from "../elements/AddModal/AddModal";
 import BasicInformation from "../elements/AddModal/components/BasicInformation";
@@ -161,9 +160,7 @@ function AdminSeries() {
         </main>
       </AddModal>
 
-      {!loading && (
-        <Pagination data={data} setData={setSeries} itemPerPage={35} />
-      )}
+  
     </>
   );
 }

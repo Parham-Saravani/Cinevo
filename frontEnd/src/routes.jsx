@@ -8,6 +8,7 @@ import Search from "./Pages/Search";
 import NotFound from "./Pages/NotFound";
 import Movie from "./Pages/Movie";
 import Serie from "./Pages/Serie";
+import Player from "./Pages/Player";
 import ErrorPage from "./Pages/ErrorPage";
 import PrivateRoute from "./Components/PrivateRoute";
 import AdminRoute from "./Components/AdminRoute";
@@ -39,19 +40,17 @@ const router = createBrowserRouter([
     element: <Movies />,
     loader: async () => {
       try {
-        const response = await Promise.all([
-          fetch(`${baseUrl}/api/movies`),
-          fetch(`${baseUrl}/api/movies/genre`),
-          fetch(`${baseUrl}/api/movies/year`),
-        ]);
-        response.forEach((item) => {
-          if (!item.ok) {
-            console.log(response);
+        const movies = fetch(`${baseUrl}/api/movies`).then((data) =>
+          data.json(),
+        );
+        const genres = fetch(`${baseUrl}/api/movies/genre`).then((data) =>
+          data.json(),
+        );
+        const years = fetch(`${baseUrl}/api/movies/year`).then((data) =>
+          data.json(),
+        );
 
-            return;
-          }
-        });
-        return await Promise.all(response.map((res) => res.json()));
+        return { movies, genres, years };
       } catch (error) {
         return undefined;
       }
@@ -62,18 +61,17 @@ const router = createBrowserRouter([
     element: <Series />,
     loader: async () => {
       try {
-        const response = await Promise.all([
-          fetch(`${baseUrl}/api/series`),
-          fetch(`${baseUrl}/api/series/genre`),
-          fetch(`${baseUrl}/api/series/year`),
-        ]);
-        response.forEach((item) => {
-          if (!item.ok) {
-            console.log(response);
-            return;
-          }
-        });
-        return await Promise.all(response.map((res) => res.json()));
+        const series = fetch(`${baseUrl}/api/series`).then((data) =>
+          data.json(),
+        );
+        const genres = fetch(`${baseUrl}/api/series/genre`).then((data) =>
+          data.json(),
+        );
+        const years = fetch(`${baseUrl}/api/series/year`).then((data) =>
+          data.json(),
+        );
+
+        return { series, genres, years };
       } catch (error) {
         return undefined;
       }
@@ -94,6 +92,7 @@ const router = createBrowserRouter([
     handle: { from: "hide-header-searchBox" },
   },
   { path: "/error", element: <ErrorPage /> },
+  { path: "/player/:slug", element: <Player /> },
   {
     element: <PrivateRoute />,
     children: [
