@@ -1,5 +1,5 @@
 import { Navigate, useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useOptimistic, useState } from "react";
 import Hero from "../Components/Hero/Hero";
 import Footer from "../Components/Footer/Footer";
 import SerieDetail from "../Components/Detail/SerieDetail";
@@ -14,9 +14,11 @@ function Serie() {
   const [error, setError] = useState(false);
   const [similarContent, setSimilarContent] = useState(null);
   const [totalComments, setTotalComments] = useState([]);
-  const [newCommentMessage, setNewCommentMessage] = useState("");
-  const [newCommentSpoil, setNewCommentSpoil] = useState(false);
   const [isLogin, setIsLogin] = useState(false);
+  const [optimisticComments, setOptimisticComments] = useOptimistic(
+    totalComments,
+    (currentComments, newComment) => [...currentComments, newComment],
+  );
 
   const removeSpilerCover = (_id) => {
     const newComments = totalComments.map((item) => {
@@ -26,12 +28,6 @@ function Serie() {
       return { ...item };
     });
     setTotalComments(newComments);
-  };
-  const typeHandler = (value) => {
-    setNewCommentMessage(value);
-  };
-  const onStatusChange = (value) => {
-    setNewCommentSpoil(value);
   };
 
   useEffect(() => {
@@ -63,7 +59,6 @@ function Serie() {
         const [detail, similarData, comments] = await Promise.all(
           response.map((res) => res.json()),
         );
-        console.log(detail);
 
         if (detail.message === "NOT_FOUND") throw Error();
         setSimilarContent([...similarData]);
@@ -99,14 +94,12 @@ function Serie() {
       />
 
       <SerieDetail
+        setOptimisticComments={setOptimisticComments}
+        setTotalComments={setTotalComments}
         isLogin={isLogin}
         loading={loading}
-        typeHandler={typeHandler}
-        onStatusChange={onStatusChange}
-        newCommentMessage={newCommentMessage}
-        newCommentSpoil={newCommentSpoil}
         onSmash={removeSpilerCover}
-        totalComments={totalComments}
+        totalComments={optimisticComments}
         similarContent={similarContent}
         {...serie}
       />

@@ -1,5 +1,5 @@
 import { Navigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useOptimistic, useState } from "react";
 import Hero from "../Components/Hero/Hero";
 import Footer from "../Components/Footer/Footer";
 import MovieDetail from "../Components/Detail/MovieDetail";
@@ -15,8 +15,11 @@ function Movie() {
   const [error, setError] = useState(false);
   const [similarContent, setSimilarContent] = useState([]);
   const [totalComments, setTotalComments] = useState([]);
-  const [newCommentMessage, setNewCommentMessage] = useState("");
-  const [newCommentSpoil, setNewCommentSpoil] = useState(false);
+  const [optimisticComments, setOptimisticComments] = useOptimistic(
+    totalComments,
+    (currentComments, newComment) => [...currentComments, newComment],
+  );
+
   const [isLogin, setIsLogin] = useState(false);
 
   const removeSpilerCover = (_id) => {
@@ -28,13 +31,11 @@ function Movie() {
     });
     setTotalComments(newComments);
   };
-  const typeHandler = (value) => {
-    setNewCommentMessage(value);
-  };
-  const onStatusChange = (value) => {
-    setNewCommentSpoil(value);
-  };
 
+  useEffect(() => {
+    console.log(totalComments);
+    
+  },[totalComments])
   useEffect(() => {
     const controller = new AbortController();
     const token = getCookie("auth-token");
@@ -54,7 +55,9 @@ function Movie() {
           fetch(`${baseUrl}/api/discover/similar/${slug}`, {
             signal: controller.signal,
           }),
-          fetch(`${baseUrl}/api/comment/${slug}`, { signal: controller.signal }),
+          fetch(`${baseUrl}/api/comment/${slug}`, {
+            signal: controller.signal,
+          }),
         ]);
         // response.forEach((item) => {
         //   if (!item.ok) throw Error();
@@ -107,12 +110,10 @@ function Movie() {
       <MovieDetail
         isLogin={isLogin}
         loading={loading}
-        typeHandler={typeHandler}
-        onStatusChange={onStatusChange}
-        newCommentMessage={newCommentMessage}
-        newCommentSpoil={newCommentSpoil}
+        setTotalComments={setTotalComments}
+        setOptimisticComments={setOptimisticComments}
         onSmash={removeSpilerCover}
-        totalComments={totalComments}
+        totalComments={optimisticComments}
         similarContent={similarContent}
         {...movie}
       />

@@ -1,5 +1,5 @@
 import QuickInfo from "./elements/QuickInfo";
-import { useId } from "react";
+import { useId, useState } from "react";
 import Cast from "./elements/Cast";
 
 import Trailer from "./elements/Trailer";
@@ -18,12 +18,10 @@ import SeasonSection from "./elements/SeasonSection";
 import SeasonLoading from "./elements/SeasonLoading";
 
 function SerieDetail({
+  setTotalComments,
+  setOptimisticComments,
   isLogin,
   loading,
-  typeHandler,
-  onStatusChange,
-  newCommentMessage,
-  newCommentSpoil,
   onSmash,
   totalComments,
   similarContent,
@@ -124,20 +122,17 @@ function SerieDetail({
       </Section>
 
       {/* <!-- Comments --> */}
-      {/* <!-- Comments --> */}
       <Section needMB={true}>
-        <Content value={"Comments"} nested={true} child={"(0)"}>
+        <Content
+          value={"Comments"}
+          nested={true}
+          child={`(${totalComments.length})`}
+        >
           <div className="mt-3">
-            {isLogin ? (
-              <CommentFrom
-                onStatusChange={onStatusChange}
-                onType={typeHandler}
-                newCommentMessage={newCommentMessage}
-                newCommentSpoil={newCommentSpoil}
-              />
-            ) : (
-              <LoginToComment />
-            )}
+            <CommentFrom
+              setTotalComments={setTotalComments}
+              setOptimisticComments={setOptimisticComments}
+            />
 
             {loading ? (
               Array.from({ length: 4 }).map((_, index) => {

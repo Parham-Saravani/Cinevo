@@ -14,10 +14,6 @@ import SimilarContentLoading from "./elements/SliderLoading";
 
 function MovieDetail({
   loading,
-  typeHandler,
-  onStatusChange,
-  newCommentMessage,
-  newCommentSpoil,
   totalComments,
   similarContent,
   onSmash,
@@ -28,6 +24,8 @@ function MovieDetail({
   director,
   trailer,
   genres,
+  setTotalComments,
+  setOptimisticComments,
   cast,
   screenshots,
 }) {
@@ -115,13 +113,15 @@ function MovieDetail({
 
       {/* <!-- Comments --> */}
       <Section needMB={true}>
-        <Content value={"Comments"} nested={true} child={`(${totalComments.length})`}>
+        <Content
+          value={"Comments"}
+          nested={true}
+          child={`(${totalComments.length})`}
+        >
           <div className="mt-3">
             <CommentFrom
-              onStatusChange={onStatusChange}
-              onType={typeHandler}
-              newCommentMessage={newCommentMessage}
-              newCommentSpoil={newCommentSpoil}
+              setTotalComments={setTotalComments}
+              setOptimisticComments={setOptimisticComments}
             />
 
             {loading ? (
@@ -132,7 +132,7 @@ function MovieDetail({
               <EmptyComments />
             ) : (
               totalComments.map((item, index) => {
-                return <Comment key={index} {...item} onSmash={onSmash}/>;
+                return <Comment key={index} {...item} onSmash={onSmash} />;
               })
             )}
           </div>

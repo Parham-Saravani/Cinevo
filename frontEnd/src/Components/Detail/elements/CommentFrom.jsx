@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { FaUser } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
 import getCookie from "../../../Utilities/Cookie/getCookie";
 import LoginToComment from "./LoginToComment";
 import { baseUrl } from "../../../Utilities/constants";
+import { useParams } from "react-router";
 
-function CommentFrom({
-  newCommentMessage,
-  newCommentSpoil,
-  onStatusChange,
-  onType,
-}) {
+function CommentFrom({ setOptimisticComments, setTotalComments }) {
+  const [newCommentMessage, setNewCommentMessage] = useState("");
+  const [newCommentSpoil, setNewCommentSpoil] = useState(false);
   const [error, setError] = useState(false);
-  const [username, setUsername] = useState("");
+  const [formUsername, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const { slug } = useParams();
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
     const token = getCookie("auth-token");
@@ -55,7 +55,7 @@ function CommentFrom({
 
             <input
               className="w-full ml-3 outline-hidden comments-user-username cursor-default"
-              value={username}
+              value={formUsername}
               type="text"
               disabled={true}
               readOnly
@@ -78,7 +78,7 @@ function CommentFrom({
               className={`bg-bg-primary w-10 h-5 rounded-full cursor-pointer relative transition-colors duration-300 before:absolute before:transition-normal before:duration-300 before:left-1  before:top-0 before:bottom-0 before:my-auto before:w-4 before:h-4 before:rounded-full before:bg-input-border spoil-label ${newCommentSpoil ? "spoil-active" : ""}`}
             >
               <input
-                onChange={(event) => onStatusChange(event.target.checked)}
+                onChange={(event) => setNewCommentSpoil((prev) => !prev)}
                 checked={newCommentSpoil}
                 id="spoil-checkbox"
                 className="w-full"
@@ -91,13 +91,63 @@ function CommentFrom({
 
         <div className="col-span-2 max-lg:col-span-3 max-md:col-span-3 h-50 relative text-text-secondary hover:border-input-border-hover focus-within:border-input-border-focus focus-within:shadow-[0_0_20px_rgba(139,92,246,.2)] transition-normal duration-300  bg-input-bg/50 px-3 py-3 rounded-xl border-2 border-input-border/50">
           <textarea
-            onInput={(event) => onType(event.target.value)}
+            onInput={(event) => setNewCommentMessage(event.target.value)}
             value={newCommentMessage}
             className="w-full h-full outline-hidden resize-none placeholder:text-text-secondary custom-scroll comment-input"
             placeholder="Share your thoughts about this series..."
           ></textarea>
-          <button className="absolute right-7 bottom-2 bg-cta-primary hover:bg-cta-hover cursor-pointer rounded-xl text-text-primary transition-colors duration-300 w-30 h-10 submit-comment">
-            Submit
+          <button
+            disabled={!newCommentMessage}
+            onClick={(event) => {
+              event.preventDefault();
+              startTransition(async () => {
+                const token = getCookie("auth-token");
+
+                setOptimisticComments({
+                  author: formUsername,
+                  createdAt: Date.now(),
+                  isSpoil: newCommentSpoil,
+                  text: newCommentMessage,
+                  _id: Math.floor(Math.random() * 10000000),
+                });
+
+                const newComment = {
+                  slug,
+                  message: newCommentMessage,
+                  isSpoil: newCommentSpoil,
+                  token,
+                };
+                console.log(newComment);
+
+                const response = await fetch(`${baseUrl}/api/comment`, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify(newComment),
+                });
+
+                const { message } = await response.json();
+                if (message === "MESSAGE_SUBMITED") {
+                  const newComments = await fetch(
+                    `${baseUrl}/api/comment/${slug}`,
+                  );
+                  const { comments } = await newComments.json();
+                  console.log("comments ==> ", comments);
+
+                  setTotalComments(comments);
+                }
+                setNewCommentMessage("");
+                setNewCommentSpoil(false);
+              });
+            }}
+            className={`flex justify-center items-center absolute right-7 bottom-2  ${isPending ? "bg-cta-primary/50" : "bg-cta-primary"} hover:bg-cta-hover cursor-pointer rounded-xl text-text-primary transition-colors duration-300 w-30 h-10 submit-comment disabled:bg-cta-primary/50 disabled:cursor-not-allowed`}
+          >
+            {isPending ? (
+              <div className="rounded-full aspect-square w-3 h-3 animate-loader"></div>
+            ) : (
+              "Submit"
+            )}
           </button>
         </div>
       </form>

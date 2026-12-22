@@ -104,7 +104,7 @@ const takeAllCommnets = async (req, res) => {
     res.json(customData);
   } catch (error) {
     console.log(error);
-    
+
     res.json({ message: "something happend , please try again" });
   }
 };
