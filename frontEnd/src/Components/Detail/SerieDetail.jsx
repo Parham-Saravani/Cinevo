@@ -38,7 +38,6 @@ function SerieDetail({
   seasons,
   screenshots,
 }) {
-  const id = useId();
   return (
     <main className="animate-fadeIn mt-8 max-lg:mt-10 max-md:mt-20 max-sm:mt-25">
       <Section>
@@ -148,7 +147,7 @@ function SerieDetail({
               <EmptyComments />
             ) : (
               totalComments.map((item, index) => {
-                return <Comment key={index} {...item} onSmash={onSmash}/>;
+                return <Comment key={index} {...item} onSmash={onSmash} />;
               })
             )}
           </div>

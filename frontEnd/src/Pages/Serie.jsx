@@ -58,6 +58,8 @@ function Serie() {
         const [detail, similarData, comments] = await Promise.all(
           response.map((res) => res.json()),
         );
+        console.log(detail);
+        
         if (detail.message === "NOT_FOUND") throw Error();
         setSimilarContent([...similarData]);
         setSerie({ ...detail });

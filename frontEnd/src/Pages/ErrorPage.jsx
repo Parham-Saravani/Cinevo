@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 function ErrorPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  console.log(location.state);
 
   return (
     <main className="animate-fadeIn min-h-screen flex items-center justify-center px-5">

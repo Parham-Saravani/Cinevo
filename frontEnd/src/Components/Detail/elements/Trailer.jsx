@@ -7,6 +7,8 @@ function Trailer({ trailer, banner }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [isTrailerPlay, setIsTrailerPlay] = useState(false);
+  const [showLoader, setShowLoader] = useState(false);
+
   const trailerVideo = useRef(null);
 
   return (
@@ -34,34 +36,39 @@ function Trailer({ trailer, banner }) {
             onLoadedData={() => {
               setLoading(false);
             }}
+            onCanPlay={() => setShowLoader(false)}
             onPlay={() => setLoading(false)}
-            onWaiting={() => setLoading(true)}
+            onWaiting={() => setShowLoader(true)}
             onLoadStart={() => {
               setLoading(true);
             }}
             onError={() => setError(true)}
-            className={`aspect-video object-cover w-full h-full bg-gray-950 ${loading ? "bg-gray-900 animate-pulse" : ""}`}
+            className={`aspect-video object-cover w-full h-full  ${loading ? "bg-gray-900 animate-pulse" : ""}`}
             src={trailer}
           ></video>
         )}
         <div
-          className={`${!isTrailerPlay ? "opacity-100" : ""} group-hover:opacity-100! opacity-0 transition-opacity duration-300 flex items-center justify-center text-white absolute inset-0 bg-linear-to-b from-transparent via-black/40 to-black/50 ${loading ? "hidden" : ""}`}
+          className={`${isTrailerPlay && !showLoader ? "opacity-0" : "opacity-100"} group-hover:opacity-100! opacity-0 transition-opacity duration-300 flex items-center justify-center text-white absolute inset-0 bg-linear-to-b from-transparent via-black/40 to-black/50 ${loading ? "hidden" : ""}`}
         >
-          <button
-            onClick={() => {
-              isTrailerPlay
-                ? trailerVideo.current.pause()
-                : trailerVideo.current.play();
-              setIsTrailerPlay((prev) => !prev);
-            }}
-            className="flex items-center justify-center bg-cta-primary hover:bg-cta-hover max-sm:w-12 max-sm:h-12 w-15 h-15 rounded-full transition-colors duration-300 z-10 cursor-pointer play-trailer-btn"
-          >
-            {isTrailerPlay ? (
-              <FaPause className="size-8 max-sm:size-5" />
-            ) : (
-              <FaPlay className="size-8 max-sm:size-5" />
-            )}
-          </button>
+          {showLoader ? (
+            <span className="w-12 h-12 rounded-full border-4 border-white/70 border-t-cta-primary animate-spin block"></span>
+          ) : (
+            <button
+              onClick={() => {
+                isTrailerPlay
+                  ? trailerVideo.current.pause()
+                  : trailerVideo.current.play();
+                setIsTrailerPlay((prev) => !prev);
+              }}
+              className="flex items-center justify-center bg-cta-primary hover:bg-cta-hover max-sm:w-12 max-sm:h-12 w-15 h-15 rounded-full transition-colors duration-300 z-10 cursor-pointer play-trailer-btn"
+            >
+              {isTrailerPlay ? (
+                <FaPause className="size-8 max-sm:size-5" />
+              ) : (
+                <FaPlay className="size-8 max-sm:size-5" />
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>

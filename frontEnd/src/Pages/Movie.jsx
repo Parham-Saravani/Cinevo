@@ -40,11 +40,11 @@ function Movie() {
     if (token) {
       setIsLogin(true);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    document.title = `${slug
-      .split("-")
-      .map((item) => item[0].toLocaleUpperCase() + item.slice(1))
-      .join(" ")} | Cinevo`;
+    // window.scrollTo({ top: 0, behavior: "smooth" });
+    // document.title = `${slug
+    //   .split("-")
+    //   .map((item) => item[0].toLocaleUpperCase() + item.slice(1))
+    //   .join(" ")} | Cinevo`;
 
     (async () => {
       try {
@@ -59,7 +59,16 @@ function Movie() {
         const [detail, similarData, comments] = await Promise.all(
           response.map((res) => res.json()),
         );
-        if (detail.message === "NOT_FOUND") throw Error();
+
+        if (detail.message === "NOT_FOUND") {
+          navigate("/error", {
+            state: {
+              hideStatusCode: false,
+              title: "Movie or Series Not Found",
+              desc: "We couldn't find the movie or series you're looking for.It may have been removed, renamed, or the link may be incorrect.",
+            },
+          });
+        }
         setSimilarContent([...similarData]);
         setMovie({ ...detail });
 
@@ -95,6 +104,7 @@ function Movie() {
   return (
     <>
       <Hero
+        key={slug+'_hero'}
         type={"movie"}
         slug={movie.slug}
         loading={loading}
@@ -104,6 +114,7 @@ function Movie() {
         bannerDescription={movie?.bannerDescription}
       />
       <MovieDetail
+        key={slug}
         isLogin={isLogin}
         loading={loading}
         typeHandler={typeHandler}
