@@ -54,18 +54,20 @@ function CommentFrom({
             <FaUser className="fill-current size-5" />
 
             <input
-              className="w-full ml-3 outline-hidden comments-user-username"
+              className="w-full ml-3 outline-hidden comments-user-username cursor-default"
               value={username}
               type="text"
+              disabled={true}
               readOnly
             />
           </div>
           <div className="col-span-1 mt-2 flex items-center bg-input-bg/50 text-text-secondary border-2 border-input-border/50 rounded-xl px-3 py-3">
             <MdOutlineEmail className="size-6 fill-current" />
             <input
-              className="w-full ml-3 outline-hidden comments-user-email"
+              className="w-full ml-3 outline-hidden comments-user-email cursor-default"
               value={email}
               type="text"
+              disabled={true}
               readOnly
             />
           </div>

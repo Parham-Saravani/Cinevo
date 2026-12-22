@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router";
+import { Navigate, useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import Hero from "../Components/Hero/Hero";
 import Footer from "../Components/Footer/Footer";
@@ -35,6 +35,7 @@ function Serie() {
   };
 
   useEffect(() => {
+    const controller = new AbortController();
     const token = getCookie("auth-token");
     if (token) {
       setIsLogin(true);
@@ -48,9 +49,13 @@ function Serie() {
     (async () => {
       try {
         const response = await Promise.all([
-          fetch(`${baseUrl}/api/series/${slug}`),
-          fetch(`${baseUrl}/api/discover/similar/${slug}`),
-          fetch(`${baseUrl}/api/comment/${slug}`),
+          fetch(`${baseUrl}/api/series/${slug}`, { signal: controller.signal }),
+          fetch(`${baseUrl}/api/discover/similar/${slug}`, {
+            signal: controller.signal,
+          }),
+          fetch(`${baseUrl}/api/comment/${slug}`, {
+            signal: controller.signal,
+          }),
         ]);
         // response.forEach((item) => {
         //   if (!item.ok) throw Error();
@@ -59,7 +64,7 @@ function Serie() {
           response.map((res) => res.json()),
         );
         console.log(detail);
-        
+
         if (detail.message === "NOT_FOUND") throw Error();
         setSimilarContent([...similarData]);
         setSerie({ ...detail });
@@ -70,20 +75,17 @@ function Serie() {
         }
       } catch (error) {
         setError(true);
+        console.log(error);
       } finally {
         setLoading(false);
       }
     })();
-  }, [slug]);
+
+    return () => controller.abort();
+  }, []);
 
   if (error) {
-    return navigate("/error", {
-      state: {
-        hideStatusCode: true,
-        title: "Connection Failed",
-        desc: "Cinevo couldn't connect to the server. Please check your internet connection and make sure your VPN is enabled if you're accessing the service from a restricted region.",
-      },
-    });
+    return <Navigate to={"/error"} />;
   }
   return (
     <>

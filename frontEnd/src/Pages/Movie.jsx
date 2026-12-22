@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import Hero from "../Components/Hero/Hero";
 import Footer from "../Components/Footer/Footer";
@@ -36,6 +36,7 @@ function Movie() {
   };
 
   useEffect(() => {
+    const controller = new AbortController();
     const token = getCookie("auth-token");
     if (token) {
       setIsLogin(true);
@@ -49,21 +50,22 @@ function Movie() {
     (async () => {
       try {
         const response = await Promise.all([
-          fetch(`${baseUrl}/api/movies/${slug}`),
-          fetch(`${baseUrl}/api/discover/similar/${slug}`),
-          fetch(`${baseUrl}/api/comment/${slug}`),
+          fetch(`${baseUrl}/api/movies/${slug}`, { signal: controller.signal }),
+          fetch(`${baseUrl}/api/discover/similar/${slug}`, {
+            signal: controller.signal,
+          }),
+          fetch(`${baseUrl}/api/comment/${slug}`, { signal: controller.signal }),
         ]);
-        response.forEach((item) => {
-          if (!item.ok) throw Error();
-        });
+        // response.forEach((item) => {
+        //   if (!item.ok) throw Error();
+        // });
         const [detail, similarData, comments] = await Promise.all(
           response.map((res) => res.json()),
         );
 
         if (detail.message === "NOT_FOUND") {
-          navigate("/error", {
+          navigate("/not-found", {
             state: {
-              hideStatusCode: false,
               title: "Movie or Series Not Found",
               desc: "We couldn't find the movie or series you're looking for.It may have been removed, renamed, or the link may be incorrect.",
             },
@@ -79,32 +81,21 @@ function Movie() {
         }
       } catch (error) {
         setError(true);
-        navigate("/error", {
-          state: {
-            status: "404",
-            title: "Movie or Series Not Found",
-            desc: "We couldn't find the movie or series you're looking for.It may have been removed, renamed, or the link may be incorrect.",
-          },
-        });
+        console.log(error);
       } finally {
         setLoading(false);
       }
     })();
+
+    return () => controller.abort();
   }, [slug]);
 
   if (error) {
-    return navigate("/error", {
-      state: {
-        hideStatusCode: true,
-        title: "Connection Failed",
-        desc: "Cinevo couldn't connect to the server. Please check your internet connection and make sure your VPN is enabled if you're accessing the service from a restricted region.",
-      },
-    });
+    return <Navigate to={"/error"} />;
   }
   return (
     <>
       <Hero
-        key={slug+'_hero'}
         type={"movie"}
         slug={movie.slug}
         loading={loading}
@@ -114,7 +105,6 @@ function Movie() {
         bannerDescription={movie?.bannerDescription}
       />
       <MovieDetail
-        key={slug}
         isLogin={isLogin}
         loading={loading}
         typeHandler={typeHandler}

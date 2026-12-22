@@ -32,8 +32,6 @@ function AuthProvider({ children }) {
           return;
         }
         const data = await response.json();
-        console.log(data);
-
         dispatch({ type: "LOGIN", data });
       }
     })();

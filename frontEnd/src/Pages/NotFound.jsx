@@ -1,30 +1,33 @@
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
-function NotFound({ children }) {
+function NotFound() {
   const navigate = useNavigate();
+  const location = useLocation();
   return (
-    <div className="animate-fadeIn fixed inset-0 flex flex-col justify-center items-center">
-      <div className="eyes-container" id="eyesContainer">
-        <div className="eye">
-          <div className="pupil"></div>
+    <main className="animate-fadeIn min-h-screen flex items-center justify-center px-5">
+      <div className="w-full *: text-center">
+        <div className="bg-linear-180 from-cta-primary/50 to-bg-primary text-transparent bg-clip-text text-[25rem]  leading-none font-black tracking-tighter text-primary/20 max-sm:text-[7rem]">
+          404
         </div>
-        <div className="eye">
-          <div className="pupil"></div>
+
+        <h1 className="text-3xl font-bold max-sm:text-2xl text-text-primary">
+          {location.state.title}
+        </h1>
+
+        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-text-secondary">
+          {location.state.desc}
+        </p>
+
+        <div className="mt-7 flex justify-center gap-3">
+          <button
+            className="bg-cta-primary w-60 h-13 cursor-pointer transition-colors duration-300 hover:bg-cta-primary/70 text-text-primary rounded-xl"
+            onClick={() => navigate("/", { replace: true })}
+          >
+            Go Home
+          </button>
         </div>
       </div>
-      <div className="mt-10 text-text-primary text-center">
-        <h2 className="font-bold text-3xl">Opps...</h2>
-        <p className="mt-5 leading-8 text-xl  w-100">{children}</p>
-      </div>
-      <button
-        onClick={() => {
-          navigate("/", { replace: true });
-        }}
-        className="font-semibold mt-5 w-50 h-13 rounded-xl bg-cta-primary hover:bg-cta-primary/70 text-text-primary transition-colors duration-300 cursor-pointer reload-btn"
-      >
-        Go Home
-      </button>
-    </div>
+    </main>
   );
 }
 

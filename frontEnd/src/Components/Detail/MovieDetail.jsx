@@ -46,7 +46,7 @@ function MovieDetail({
                     <div className="mt-2 w-full h-5 bg-gray-900 animate-pulse rounded-xl"></div>
                   </div>
                 ) : (
-                  <p className="mt-2 text-text-secondary page-overview">
+                  <p className="mt-2 text-text-secondary max-sm:text-sm">
                     {overview}
                   </p>
                 )}

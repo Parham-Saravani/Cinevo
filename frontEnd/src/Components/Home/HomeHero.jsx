@@ -43,16 +43,16 @@ function HomeHero({ data }) {
                 <div className="absolute bg-linear-90 from-black/70 via-black/60 to-transparent w-full top-0 right-0 h-full">
                   <div className="container mx-auto">
                     <div className="top-0 bottom-0 my-auto absolute h-fit z-1">
-                      <div className="w-80 h-10 bg-gray-900 rounded-md animate-pulse"></div>
-                      <div className="mt-2 h-4 bg-gray-900 rounded-md animate-pulse"></div>
-                      <div className="mt-1 h-4 bg-gray-900 rounded-md animate-pulse"></div>
-                      <div className="mt-1 h-4 bg-gray-900 rounded-md animate-pulse"></div>
-                      <div className="mt-1 h-4 bg-gray-900 rounded-md animate-pulse"></div>
+                      <div className="w-55 h-7 bg-gray-900 rounded-md animate-pulse"></div>
+                      <div className="mt-2 h-4 w-50 bg-gray-900 rounded-md animate-pulse"></div>
+                      <div className="mt-1 h-4 w-50 bg-gray-900 rounded-md animate-pulse"></div>
+                      <div className="mt-1 h-4 w-50 bg-gray-900 rounded-md animate-pulse"></div>
+                      <div className="mt-1 h-4 w-50 bg-gray-900 rounded-md animate-pulse"></div>
                       <div className="mt-5 flex">
-                        <div className="rounded-md w-45 h-12 bg-gray-900 animate-pulse"></div>
-                        <div className="ml-4 rounded-md w-45 h-12 bg-gray-900 animate-pulse"></div>
+                        <div className="rounded-md w-25 h-7 bg-gray-900 animate-pulse"></div>
+                        <div className="ml-4 rounded-md w-25 h-7 bg-gray-900 animate-pulse"></div>
                       </div>
-                      <div className="mt-4 w-full h-5 rounded-md bg-gray-900 animate-pulse"></div>
+                      <div className="mt-4 w-60 h-5 rounded-md bg-gray-900 animate-pulse"></div>
                     </div>
                   </div>
                 </div>
