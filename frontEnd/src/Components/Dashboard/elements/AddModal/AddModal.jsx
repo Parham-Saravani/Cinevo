@@ -13,7 +13,10 @@ function AddModal({
 }) {
   return (
     <div
-      className={`${isAddModalOpen ? "animate-fadeIn fixed" : "hidden"} max-lg:px-6 z-100 fixed inset-0  flex items-center transition-all duration-300 justify-center bg-black/70 backdrop-blur-sm`}
+      onKeyDown={(event) => {
+        console.log(event);
+      }}
+      className={`${isAddModalOpen ? "animate-fadeIn opacity-100" : "opacity-0 pointer-events-none"} fixed max-lg:px-6 z-100 inset-0  flex items-center transition-all duration-300 justify-center bg-black/70 backdrop-blur-sm`}
     >
       <div className="max-h-[90vh] w-full max-w-4xl overflow-hidden flex flex-col rounded-2xl border border-input-border bg-bg-primary shadow-2xl hide-scroll">
         <header className="border-b border-input-border p-5 flex items-center justify-between">

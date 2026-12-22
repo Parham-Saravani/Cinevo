@@ -1,6 +1,5 @@
 import Movie from "../models/movie.model.js";
 import generateSlug from "../utilities/slugGenerator.js";
-import { newTrailer } from "../consts/newData.js";
 
 const registerNewMovie = async (req, res) => {
   const { content } = req.body;
@@ -74,7 +73,6 @@ const takeMovieData = async (req, res) => {
   try {
     const movieData = await Movie.findOne({ slug: title });
     if (!movieData) throw new Error("NOT_FOUND");
-    movieData.trailer = newTrailer;
     res.json(movieData);
   } catch (error) {
     res.json({ message: error.message });

@@ -1,7 +1,5 @@
 import Serie from "../models/series.model.js";
 import generateSlug from "../utilities/slugGenerator.js";
-import { newTrailer } from "../consts/newData.js";
-
 const takeAllSeries = async (req, res) => {
   const series = await Serie.find(
     {},
@@ -34,7 +32,6 @@ const takeSerie = async (req, res) => {
   try {
     const serieData = await Serie.findOne({ slug: title });
     if (!serieData) throw new Error("NOT_FOUND");
-    serieData.trailer = newTrailer;
     res.json(serieData);
   } catch (error) {
     res.json({ message: error.message });

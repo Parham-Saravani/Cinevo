@@ -27,14 +27,14 @@ function ProfileDropDown({ username, role, imageUrl, logOut }) {
         />
 
         <div className="text-left">
-          <p className="text-[14px] font-medium text-text-primary line-clamp-1">
+          <p className="text-[14px] w-14 font-medium text-text-primary line-clamp-1 truncate">
             {username}
           </p>
           <p className="text-xs text-text-secondary">
             {role[0].toUpperCase() + role.slice(1)}
           </p>
         </div>
-        <MdKeyboardArrowDown className="text-text-secondary size-5" />
+        <MdKeyboardArrowDown className="text-text-secondary size-6" />
       </button>
 
       {role === "admin" ? (

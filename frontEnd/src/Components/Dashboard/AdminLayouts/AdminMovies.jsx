@@ -1,4 +1,4 @@
-import { useEffect, useState, useId } from "react";
+import { useEffect, useState, useId, Suspense } from "react";
 import { baseUrl } from "../../../Utilities/constants";
 import LoadingCard from "../../Loader/LoadingCard";
 import ContentCard from "../elements/ContentCard";
@@ -15,13 +15,11 @@ import ModalScreenshots from "../elements/AddModal/components/ModalScreenshots";
 import MovieValidator from "../../../Validators/MovieValidator";
 import UploadImagesAndRegisterContent from "../../../Utilities/registerNewContent";
 import toast from "react-hot-toast";
+import { Await, useLoaderData } from "react-router";
 
 function AdminMovies() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [movies, setMovies] = useState([]);
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
-
+  const movies = useLoaderData();
   const [newMovie, setNewMovie] = useState({
     type: "movie",
     title: "",
@@ -75,30 +73,6 @@ function AdminMovies() {
     Toast({ children: status.error.issues[0].message });
   };
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const response = await fetch(`${baseUrl}/api/movies`);
-        const data = await response.json();
-        setMovies(data);
-      } catch (error) {
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  if (error) {
-    return navigate("/error", {
-      state: {
-        hideStatusCode: true,
-        title: "Connection Failed",
-        desc: "Cinevo couldn't connect to the server. Please check your internet connection and make sure your VPN is enabled if you're accessing the service from a restricted region.",
-      },
-    });
-  }
-
   return (
     <>
       <section className="space-y-5 animate-fadeIn">
@@ -122,13 +96,15 @@ function AdminMovies() {
             Manage all movies available on Cinevo.
           </p>
         </div>
-        {movies.length !== 0 && (
-          <div className="grid gap-3 grid-cols-7 max-xl:grid-cols-6 max-lg:grid-cols-4 max-sm:grid-cols-3">
-            {loading && movies.length === 0
-              ? Array.from({ length: 7 }).map((_, index) => {
-                  return <LoadingCard key={index} />;
-                })
-              : movies.map((item) => {
+        <div className="grid gap-3 grid-cols-7 max-2xl:grid-cols-6 max-xl:grid-cols-5 max-lg:grid-cols-3">
+          <Suspense
+            fallback={Array.from({ length: 7 }).map((_, index) => {
+              return <LoadingCard key={index} />;
+            })}
+          >
+            <Await resolve={movies}>
+              {(resolvedMovies) =>
+                resolvedMovies.map((item) => {
                   return (
                     <ContentCard
                       endPoint={"/api/movies"}
@@ -137,9 +113,12 @@ function AdminMovies() {
                       data={item}
                     />
                   );
-                })}
-          </div>
-        )}
+                })
+              }
+            </Await>
+          </Suspense>
+        </div>
+
         {movies.length === 0 && <EmptyAdminMoviesDashboard />}
       </section>
       <AddModal

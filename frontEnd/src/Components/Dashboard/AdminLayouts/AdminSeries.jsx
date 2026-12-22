@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import LoadingCard from "../../Loader/LoadingCard";
 import ContentCard from "../elements/ContentCard";
 import { removeContent as removeSeries } from "../../../Utilities/removeContent";
 import Toast from "../../Toast/Toast";
 import EmptyAdminSeriesDashboard from "../../Empty/EmptyAdminSeriesDashboard";
-import { useLoaderData } from "react-router";
+import { Await, useLoaderData } from "react-router";
 import AddModal from "../elements/AddModal/AddModal";
 import BasicInformation from "../elements/AddModal/components/BasicInformation";
 import Media from "../elements/AddModal/components/Media";
@@ -18,9 +18,6 @@ import SerieValidator from "../../../Validators/SerieValidator";
 import toast from "react-hot-toast";
 
 function AdminSeries() {
-  const [series, setSeries] = useState([]);
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [newSerie, setNewSerie] = useState({
     type: "series",
@@ -42,14 +39,7 @@ function AdminSeries() {
     trailerFile: null,
   });
 
-  const data = useLoaderData();
-
-  const removeContent = async (_id) => {
-    const value = await removeSeries(_id, "/api/series");
-    Toast(value);
-    const filteredMovies = series.filter((item) => item._id !== _id);
-    setSeries(filteredMovies);
-  };
+  const series = useLoaderData();
 
   const registerNewSerie = async () => {
     const status = SerieValidator.safeParse(newSerie);
@@ -77,13 +67,6 @@ function AdminSeries() {
     Toast({ children: status.error.issues[0].message });
   };
 
-  useEffect(() => {
-    if (data) {
-      setLoading(false);
-      return;
-    }
-    setError(true);
-  }, []);
   return (
     <>
       <section className="space-y-5 animate-fadeIn">
@@ -107,21 +90,27 @@ function AdminSeries() {
           </p>
         </div>
         {series.length !== 0 && (
-          <div className="grid gap-3 grid-cols-7 max-xl:grid-cols-6 max-lg:grid-cols-4 max-sm:grid-cols-3">
-            {loading && series.length === 0
-              ? Array.from({ length: 7 }).map((_, index) => {
-                  return <LoadingCard key={index} />;
-                })
-              : series.map((item) => {
-                  return (
-                    <ContentCard
-                      endPoint={"/api/series"}
-                      onRemove={removeContent}
-                      key={item._id}
-                      data={item}
-                    />
-                  );
-                })}
+          <div className="grid gap-3 grid-cols-7 max-2xl:grid-cols-6 max-xl:grid-cols-5 max-lg:grid-cols-3">
+            <Suspense
+              fallback={Array.from({ length: 7 }).map((_, index) => {
+                return <LoadingCard key={index} />;
+              })}
+            >
+              <Await resolve={series}>
+                {(resolvedSeries) =>
+                  resolvedSeries.map((item) => {
+                    return (
+                      <ContentCard
+                        endPoint={"/api/series"}
+                        // onRemove={removeContent}
+                        key={item._id}
+                        data={item}
+                      />
+                    );
+                  })
+                }
+              </Await>
+            </Suspense>
           </div>
         )}
         {series.length === 0 && <EmptyAdminSeriesDashboard />}
@@ -159,8 +148,6 @@ function AdminSeries() {
           />
         </main>
       </AddModal>
-
-  
     </>
   );
 }

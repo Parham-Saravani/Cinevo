@@ -16,7 +16,7 @@ function ContentCard({ data, onRemove, endPoint }) {
           onError={() => setError(true)}
           src={data.poster}
           alt={data.title}
-          className={`${lodaing ? "animate-pulse bg-gray-900" : ""} w-full h-75 object-cover`}
+          className={`${lodaing ? "animate-pulse bg-gray-900" : ""} w-full h-75 max-sm:h-56 max-md:h-60 max-lg:h-65 max-2xl:h-65 object-cover`}
         />
       )}
 

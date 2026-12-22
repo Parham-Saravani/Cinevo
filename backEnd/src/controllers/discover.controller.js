@@ -4,7 +4,6 @@ import User from "../models/user.model.js";
 import Comment from "../models/comment.model.js";
 import crypto from "crypto";
 import { decompressToken } from "../utilities/token.js";
-import { newPoster } from "../consts/newData.js";
 
 const getImageKitData = async (req, res) => {
   const pubKey = process.env.IMAGEKEY_PRIVATE_KEY;

@@ -4,7 +4,7 @@ import { RiMovie2Line } from "react-icons/ri";
 function ScreenShot({ imgUrl }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
-  
+
   return (
     <div
       className={

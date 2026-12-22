@@ -29,6 +29,8 @@ import AdminUsers from "./Components/Dashboard/AdminLayouts/AdminUsers";
 import { baseUrl } from "./Utilities/constants";
 import takeUserContent from "./Utilities/takeUserContent";
 
+
+
 const router = createBrowserRouter([
   {
     index: true,
@@ -141,10 +143,10 @@ const router = createBrowserRouter([
             element: <AdminDashboard />,
             loader: async () => {
               try {
-                const response = await fetch(
+                const response = fetch(
                   `${baseUrl}/api/discover/dashboard/home`,
                 );
-                return await response.json();
+                return response;
               } catch (error) {
                 console.log(error);
               }
@@ -153,15 +155,26 @@ const router = createBrowserRouter([
           {
             path: "movies",
             element: <AdminMovies />,
+            loader: async () => {
+              try {
+                const response = fetch(`${baseUrl}/api/movies`).then((res) =>
+                  res.json(),
+                );
+                return response;
+              } catch (error) {
+                return undefined;
+              }
+            },
           },
           {
             path: "series",
             element: <AdminSeries />,
             loader: async () => {
               try {
-                const response = await fetch(`${baseUrl}/api/series`);
-                const data = await response.json();
-                return data;
+                const response = fetch(`${baseUrl}/api/series`).then((res) =>
+                  res.json(),
+                );
+                return response;
               } catch (error) {
                 return undefined;
               }
@@ -173,8 +186,8 @@ const router = createBrowserRouter([
             element: <AdminComments />,
             loader: async () => {
               try {
-                const response = await fetch(`${baseUrl}/api/comment`);
-                return await response.json();
+                const response = fetch(`${baseUrl}/api/comment`);
+                return response
               } catch (error) {}
             },
           },

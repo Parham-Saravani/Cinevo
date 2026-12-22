@@ -26,18 +26,21 @@ function Player() {
   const {
     state: { banner },
   } = useLocation();
-
-  useEffect(() => {
-    hls.loadSource(
-      "https://stream.mux.com/73CQw7UK00lca71qsDFh01vkPZVqXf00rtmN9zf3eyMpzQ.m3u8",
-    );
-    hls.attachMedia(videoRef.current);
-  }, []);
   
+  useEffect(() => {
+    if (Hls.isSupported()) {
+      hls.loadSource(
+        "https://stream.mux.com/73CQw7UK00lca71qsDFh01vkPZVqXf00rtmN9zf3eyMpzQ.m3u8",
+      );
+      hls.attachMedia(videoRef.current);
+    }
+
+    return () => hls.destroy();
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (event) => {
       const code = event.code;
-      console.log(isPlaying);
       switch (code) {
         case "KeyM":
           if (audioValue === 0) {
@@ -119,7 +122,7 @@ function Player() {
     >
       <PlayerVideo
         setIsPlaying={setIsPlaying}
-        banner={!banner || defaultBanner}
+        banner={banner || defaultBanner}
         videoRef={videoRef}
         videoTime={videoTime}
         setLoading={setLoading}

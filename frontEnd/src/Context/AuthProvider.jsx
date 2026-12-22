@@ -15,7 +15,7 @@ const AuthReducer = (state, action) => {
 
 export const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
+function AuthProvider({ children }) {
   const [userData, dispatch] = useReducer(AuthReducer, null);
   useEffect(() => {
     (async () => {
@@ -32,6 +32,8 @@ export function AuthProvider({ children }) {
           return;
         }
         const data = await response.json();
+        console.log(data);
+
         dispatch({ type: "LOGIN", data });
       }
     })();
@@ -42,3 +44,5 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   );
 }
+
+export default AuthProvider;
