@@ -5,7 +5,15 @@ import { FaPlus } from "react-icons/fa";
 import { LuImageOff } from "react-icons/lu";
 import { useNavigate } from "react-router";
 
-function Hero({ loading, title, banner, slug , type , poster, bannerDescription }) {
+function Hero({
+  loading,
+  title,
+  banner,
+  slug,
+  type,
+  poster,
+  bannerDescription,
+}) {
   const [bannerLoading, setBannerLoading] = useState(true);
   const [posterLoading, setPosterLoading] = useState(true);
   const [posterError, setPosterError] = useState(false);
@@ -84,10 +92,14 @@ function Hero({ loading, title, banner, slug , type , poster, bannerDescription 
               <div className="mt-5 flex flex-wrap gap-3 max-sm:items-center max-sm:justify-start">
                 <button
                   onClick={() => {
-                    if(type === "movie") {
-                      navigate(`/player/${slug}`);
-                    }else{
-                      document.querySelector("#seasons")?.scrollIntoView({ behavior: "smooth" });
+                    if (type === "movie") {
+                      navigate(`/player/${slug}`, {
+                        state: { banner: banner },
+                      });
+                    } else {
+                      document
+                        .querySelector("#seasons")
+                        ?.scrollIntoView({ behavior: "smooth" });
                     }
                   }}
                   className="flex gap-2 items-center justify-center bg-cta-primary hover:bg-cta-hover text-text-primary font-semibold w-45 max-lg:w-40 max-sm:basis-30 max-sm:text-[10px] text-sm py-3 transition-colors duration-300 cursor-pointer rounded-xl"

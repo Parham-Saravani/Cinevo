@@ -92,7 +92,7 @@ const router = createBrowserRouter([
     handle: { from: "hide-header-searchBox" },
   },
   { path: "/error", element: <ErrorPage /> },
-  { path: "/player/:slug", element: <Player /> },
+  { path: "/player/:slug?", element: <Player /> },
   {
     element: <PrivateRoute />,
     children: [
