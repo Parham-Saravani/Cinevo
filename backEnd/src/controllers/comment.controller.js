@@ -79,27 +79,33 @@ const takeContentComments = async (req, res) => {
 };
 
 const takeAllCommnets = async (req, res) => {
-  const data = await Comment.find(
-    {},
-    { contentName: true, comments: true, _id: false },
-  );
+  try {
+    const data = await Comment.find(
+      {},
+      { contentName: true, comments: true, _id: false },
+    );
 
-  const customData = data.reduce((obj, current) => {
-    const title = current.contentName;
-    const newFormatedComments = current.comments.map((item) => {
-      return {
-        author: item.author,
-        text: item.text,
-        isSpoil: item.isSpoil,
-        createdAt: item.createdAt,
-        _id: item._id,
-        title,
-      };
-    });
+    const customData = data.reduce((obj, current) => {
+      const title = current.contentName;
+      const newFormatedComments = current.comments.map((item) => {
+        return {
+          author: item.author,
+          text: item.text,
+          isSpoil: item.isSpoil,
+          createdAt: item.createdAt,
+          _id: item._id,
+          title,
+        };
+      });
 
-    return [...obj, ...newFormatedComments];
-  }, []);
+      return [...obj, ...newFormatedComments];
+    }, []);
 
-  res.json(customData);
+    res.json(customData);
+  } catch (error) {
+    console.log(error);
+    
+    res.json({ message: "something happend , please try again" });
+  }
 };
 export { registerNewComment, takeContentComments, takeAllCommnets };

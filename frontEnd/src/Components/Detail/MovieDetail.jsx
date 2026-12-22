@@ -20,6 +20,7 @@ function MovieDetail({
   newCommentSpoil,
   totalComments,
   similarContent,
+  onSmash,
   overview,
   duration,
   releaseYear,
@@ -77,7 +78,7 @@ function MovieDetail({
       {/* <!-- Trailer and screenshots --> */}
       <Section>
         <div className="grid grid-cols-2 gap-4 w-full">
-          <Trailer trailer={trailer} />
+          <Trailer trailer={trailer} banner={screenshots?.[0]} />
           <div className="col-span-1 max-lg:col-span-2">
             <Content value={"Scrreenshots"}>
               <div className="mt-2 grid grid-cols-2 gap-2 w-full">
@@ -101,7 +102,7 @@ function MovieDetail({
 
       {/* <!-- Similar Movie --> */}
       <Section>
-        <Content value={"Similar Movies"}>
+        <Content value={"Similar Content"}>
           <div className="overflow-hidden mt-2">
             {loading ? (
               <SimilarContentLoading />
@@ -114,7 +115,7 @@ function MovieDetail({
 
       {/* <!-- Comments --> */}
       <Section needMB={true}>
-        <Content value={"Comments"} nested={true} child={"(0)"}>
+        <Content value={"Comments"} nested={true} child={`(${totalComments.length})`}>
           <div className="mt-3">
             <CommentFrom
               onStatusChange={onStatusChange}
@@ -131,7 +132,7 @@ function MovieDetail({
               <EmptyComments />
             ) : (
               totalComments.map((item, index) => {
-                return <Comment key={index} {...item} />;
+                return <Comment key={index} {...item} onSmash={onSmash}/>;
               })
             )}
           </div>

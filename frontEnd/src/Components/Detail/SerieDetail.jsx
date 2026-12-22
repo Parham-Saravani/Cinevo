@@ -86,7 +86,7 @@ function SerieDetail({
       {/* <!-- Trailer and screenshots --> */}
       <Section>
         <div className="grid grid-cols-2 gap-4 w-full">
-          <Trailer trailer={trailer} />
+          <Trailer trailer={trailer} banner={screenshots?.[0]} />
           <div className="col-span-1 max-lg:col-span-2">
             <Content value={"Scrreenshots"}>
               <div className="mt-2 grid grid-cols-2 gap-2 w-full">
@@ -113,7 +113,7 @@ function SerieDetail({
 
       {/* <!-- Similar Series --> */}
       <Section>
-        <Content value={"Similar Movies"}>
+        <Content value={"Similar Content"}>
           <div className="overflow-hidden mt-2">
             {loading ? (
               <SimilarContentLoading />
@@ -148,7 +148,7 @@ function SerieDetail({
               <EmptyComments />
             ) : (
               totalComments.map((item, index) => {
-                return <Comment key={index} {...item} />;
+                return <Comment key={index} {...item} onSmash={onSmash}/>;
               })
             )}
           </div>

@@ -3,7 +3,7 @@ import { FaPause } from "react-icons/fa";
 import { FaPlay } from "react-icons/fa6";
 import { RiMovieLine } from "react-icons/ri";
 
-function Trailer({ trailer }) {
+function Trailer({ trailer, banner }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [isTrailerPlay, setIsTrailerPlay] = useState(false);
@@ -29,6 +29,7 @@ function Trailer({ trailer }) {
           </div>
         ) : (
           <video
+            poster={banner}
             ref={trailerVideo}
             onLoadedData={() => {
               setLoading(false);
